@@ -2,6 +2,8 @@
 
 [![Regression](https://github.com/siler1o/buggybank-robot/actions/workflows/regression.yml/badge.svg)](https://github.com/siler1o/buggybank-robot/actions/workflows/regression.yml)
 
+**Latest report:** https://siler1o.github.io/buggybank-robot/
+
 Automated UI and API tests for [BuggyBank](https://buggybank.pages.dev), a fake online bank with 15 seeded bugs, built for QA practice.
 
 ## Layout
@@ -43,4 +45,6 @@ There are none to manage. Each UI test creates a throwaway user through `POST /a
 
 ## CI
 
-`.github/workflows/regression.yml` runs the suite on every push to `main`, on weekdays at 09:00 Manila time, and on demand, where you can choose the bug mode. The Robot log and report are uploaded as an artifact, even when tests fail.
+`.github/workflows/regression.yml` runs the suite on every push to `main`, on weekdays at 09:00 Manila time, and on demand, where you can choose the bug mode. The Robot log and report are uploaded as an artifact and published to GitHub Pages, even when tests fail. The Pages report always shows the most recent run.
+
+To check that the tests themselves work, open **Actions > Regression > Run workflow** and choose `clean`. With the bugs off, every test should pass. A test that fails in `clean` mode is a broken test, not a BuggyBank bug.
