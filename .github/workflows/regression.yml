@@ -1,0 +1,30 @@
+name: Regression
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 1 * * 1-5'   # 09:00 Manila, Mon-Fri
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Bug mode
+        type: choice
+        options: [buggy, clean]
+        default: buggy
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Run tests
+        run: robot -d results -v MODE:${{ inputs.mode || 'buggy' }} tests/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robot-results
+          path: results/
