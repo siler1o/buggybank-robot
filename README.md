@@ -1,5 +1,7 @@
 # BuggyBank Robot Framework tests
 
+[![Regression](https://github.com/siler1o/buggybank-robot/actions/workflows/regression.yml/badge.svg)](https://github.com/siler1o/buggybank-robot/actions/workflows/regression.yml)
+
 Automated UI and API tests for [BuggyBank](https://buggybank.pages.dev), a fake online bank with 15 seeded bugs, built for QA practice.
 
 ## Layout
